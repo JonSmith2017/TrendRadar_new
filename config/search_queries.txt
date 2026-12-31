@@ -65,4 +65,4 @@ site:instagram.com AI
 site:instagram.com OpenAI
 site:instagram.com tech
 @5
-~7d
+~14d
