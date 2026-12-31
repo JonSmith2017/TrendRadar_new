@@ -99,6 +99,12 @@ platforms:
     - id: "zhihu"
       name: "知乎"
       expected_domain: "zhihu.com"
+    - id: "github"
+      name: "GitHub Trending"
+      expected_domain: "github.com"
+    - id: "producthunt"
+      name: "Product Hunt"
+      expected_domain: "producthunt.com"
 
 
 
@@ -159,7 +165,7 @@ rss:
 #   - 默认内置 DeepSeek 搜索引擎，后续也可接入其他搜索服务
 # ===============================================================
 web_search:
-  enabled: false                      # 是否开启联网搜索（true=开启, false=关闭，默认关闭）
+  enabled: true                       # 是否开启联网搜索（true=开启, false=关闭，默认关闭）
   provider: "deepseek"                # 搜索引擎（默认 deepseek，后续可扩展其他引擎）
   queries_file: ""                    # 搜索任务文件（留空默认用 config/search_queries.txt）
                                       # 自定义文件可放到 config/custom/search/ 目录，直接填文件名即可
@@ -286,15 +292,15 @@ display:
 
     rss: true                         # RSS 订阅区域（true=显示并分析, false=隐藏并跳过分析）
     web_search: true                  # 联网搜索区域（true=显示, false=隐藏）
-    standalone: false                 # 独立展示区：完整热榜/RSS，不受关键词过滤（true=显示, false=隐藏）
+    standalone: true                  # 独立展示区：完整热榜/RSS，不受关键词过滤（true=显示, false=隐藏）
     ai_analysis: true                 # AI 分析区域（true=显示, false=隐藏）
 
   # 独立展示区：将指定平台/RSS 完整展示，不受关键词过滤
   # 推送展示由 regions.standalone 控制，AI 分析由 ai_analysis.include_standalone 控制
   standalone:
-    platforms: ["zhihu", "wallstreetcn-hot"]     # 热榜平台 ID 列表（如 ["zhihu", "weibo"]）
+    platforms: ["github", "producthunt"]         # 热榜平台 ID 列表（如 ["zhihu", "weibo"]）
     rss_feeds: []                                # RSS 源 ID 列表（如 ["hacker-news"]）
-    max_items: 20                                # 每个源最多展示条数（0=不限制）
+    max_items: 10                                # 每个源最多展示条数（0=不限制）
 
 
 # ===============================================================
@@ -504,7 +510,7 @@ ai_translation:
   scope:
     hotlist: false                  # 翻译热榜标题（true=翻译, false=不翻译）
     rss: true                       # 翻译 RSS 标题（true=翻译, false=不翻译）
-    web_search: false               # 翻译联网搜索标题与摘要（true=翻译, false=不翻译，搜外文资料时可开启）
+    web_search: true                # 翻译联网搜索标题与摘要（true=翻译, false=不翻译，搜外文资料时可开启）
     standalone: true                # 翻译独立展示区标题（true=翻译, false=不翻译）
 
 
